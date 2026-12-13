@@ -12,17 +12,12 @@ export const siteConfig = {
   location: "IIT Kharagpur, India",
   url: "https://manashranjan-profile.vercel.app",
   email: "manashranjan133@gmail.com",
-  phone: "+91 9937648371",
   resumeUrl: "/resume.pdf",
 
   researchInterests: [
     "Document Visual Question Answering",
     "Vision-Language Models",
-    "Document AI",
-    "Multimodal Learning",
     "Trustworthy & Explainable AI",
-    "Large Language Models",
-    "Retrieval-Augmented Generation",
   ],
 
   links: {

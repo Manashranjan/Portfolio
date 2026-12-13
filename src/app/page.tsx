@@ -1,5 +1,5 @@
 import { Hero } from "@/components/sections/hero";
-import { AboutPreview } from "@/components/sections/about-preview";
+import { ResearchSection } from "@/components/sections/research-section";
 import { FeaturedProjects } from "@/components/sections/featured-projects";
 import { SkillsSection } from "@/components/sections/skills-section";
 import { ExperienceSection } from "@/components/sections/experience-section";
@@ -10,11 +10,11 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <AboutPreview />
-      <FeaturedProjects />
-      <SkillsSection />
+      <ResearchSection />
       <ExperienceSection />
       <EducationSection />
+      <FeaturedProjects />
+      <SkillsSection />
       <ContactCta />
     </>
   );

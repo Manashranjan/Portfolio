@@ -56,9 +56,9 @@ Deliberately small — four pages. Don't add more without being asked; the owner
 cut Research, Publications, and Blog because there wasn't real content to fill them and a
 longer site with empty-feeling pages was worse than a short honest one.
 
-- `/` — Home: hero (name, title, short bio, typing animation over research interests, CTA to
-  Projects, resume download) → About preview → Featured Projects (hidden if none are marked
-  `featured`) → Skills → Experience (hidden if empty) → Education (hidden if empty) → Contact CTA
+- `/` — Home: hero (photo, name, current position, projects/resume/social links) → Research
+  interests → Experience (hidden if empty) → Education (hidden if empty) → Featured Projects
+  (hidden if none are marked `featured`) → Skills → Contact CTA
 - `/about` — short biography + personal interests, both empty until the owner writes them
 - `/projects` — cards with: image, title, description, problem statement, solution,
   architecture, tech stack, challenges, results, GitHub/live-demo/docs links, research impact.

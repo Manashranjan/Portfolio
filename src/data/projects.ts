@@ -81,10 +81,7 @@ export const projects: Project[] = [
       "Prompt pipelines engineered for reliable structured (JSON) output from Gemini, integrated into an interactive web app for end-to-end resume review.",
     techStack: ["Python", "Gemini API"],
     results: ["Reliable structured JSON extraction integrated into a working interactive web app"],
-    links: {
-      github: "https://github.com/Manashranjan",
-    },
-    featured: true,
+    links: {},
     year: 2024,
   },
 ];

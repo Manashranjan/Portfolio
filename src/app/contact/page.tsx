@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Download, Mail, MapPin, Phone } from "lucide-react";
+import { Download, Mail, MapPin } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { PageHero } from "@/components/sections/page-hero";
 import { BlurFade } from "@/components/effects/blur-fade";
@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 
 const contactLinks = [
   { label: "Email", value: siteConfig.email, href: `mailto:${siteConfig.email}`, icon: Mail },
-  { label: "Phone", value: siteConfig.phone, href: `tel:${siteConfig.phone.replace(/\s+/g, "")}`, icon: Phone },
   { label: "GitHub", value: "View profile", href: siteConfig.links.github, icon: FaGithub },
   { label: "LinkedIn", value: "Connect", href: siteConfig.links.linkedin, icon: FaLinkedin },
   { label: "Resume", value: "Download PDF", href: siteConfig.resumeUrl, icon: Download },

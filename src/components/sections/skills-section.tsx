@@ -1,23 +1,23 @@
-import { BlurFade } from "@/components/effects/blur-fade";
-import { SectionHeading } from "@/components/sections/section-heading";
+import { SplitSection } from "@/components/sections/split-section";
 import { skillCategories } from "@/data/skills";
 
 export function SkillsSection() {
   return (
-    <section className="px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="Skills" title="Tools I work with" />
-        <BlurFade>
-          <dl className="mt-10 divide-y divide-border border-y border-border">
-            {skillCategories.map((group) => (
-              <div key={group.category} className="grid gap-2 py-5 md:grid-cols-[16rem_1fr] md:gap-8">
-                <dt className="font-heading text-sm font-semibold">{group.category}</dt>
-                <dd className="text-sm leading-relaxed text-muted-foreground">{group.skills.join(" · ")}</dd>
-              </div>
-            ))}
-          </dl>
-        </BlurFade>
+    <SplitSection eyebrow="Skills" title="Tools I work with">
+      <div className="space-y-8">
+        {skillCategories.map((group) => (
+          <div key={group.category}>
+            <h3 className="font-heading text-sm font-semibold">{group.category}</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {group.skills.map((skill) => (
+                <li key={skill} className="surface rounded-full px-4 py-1.5 text-sm text-muted-foreground">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-    </section>
+    </SplitSection>
   );
 }

@@ -160,6 +160,29 @@
     @apply transition-colors duration-300 hover:border-brand-pink-400/60;
   }
 
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--x, 50%) var(--y, 0%),
+      color-mix(in oklch, var(--brand-pink-400) 12%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .spotlight:hover::before {
+    opacity: 1;
+  }
+
   .eyebrow {
     @apply font-mono text-xs uppercase tracking-[0.18em] text-brand-pink-500;
   }

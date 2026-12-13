@@ -22,7 +22,7 @@ export const education: EducationEntry[] = [
     location: "Odisha, India",
     start: "Sept 2024",
     end: "May 2026",
-    details: ["GATE Data Science & AI 2026 — Qualified, Score 470, AIR 3475"],
+    details: [],
   },
   {
     degree: "B.Sc. Mathematics (CGPA: 8.6)",
@@ -30,22 +30,6 @@ export const education: EducationEntry[] = [
     location: "Odisha, India",
     start: "Sept 2021",
     end: "Mar 2024",
-    details: [],
-  },
-  {
-    degree: "+2 Science (88%)",
-    institution: "Nayagarh Autonomous College",
-    location: "Odisha, India",
-    start: "2019",
-    end: "2021",
-    details: [],
-  },
-  {
-    degree: "10th HSC (87%)",
-    institution: "Board of Secondary Education, Odisha",
-    location: "Odisha, India",
-    start: "2018",
-    end: "2019",
     details: [],
   },
 ];

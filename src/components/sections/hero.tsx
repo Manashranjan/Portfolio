@@ -4,58 +4,59 @@ import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { AuroraBackground } from "@/components/effects/aurora-background";
-import { TypingAnimation } from "@/components/effects/typing-animation";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/site-config";
 
+const item = { hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0 } };
+
+const socials = [
+  { label: "GitHub", href: siteConfig.links.github, icon: FaGithub },
+  { label: "LinkedIn", href: siteConfig.links.linkedin, icon: FaLinkedin },
+];
+
 export function Hero() {
   return (
-    <section className="relative isolate px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
+    <section className="relative isolate px-4 py-20 sm:px-6 sm:py-32 lg:px-8">
       <AuroraBackground />
       <MotionConfig reducedMotion="user">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[1fr_18rem]"
+          initial="hidden"
+          animate="visible"
+          transition={{ staggerChildren: 0.08 }}
+          className="mx-auto flex max-w-4xl flex-col items-center text-center"
         >
-          <div>
-            <p className="eyebrow">Ph.D. Scholar · IIT Kharagpur</p>
-            <h1 className="mt-5 text-balance font-heading text-5xl font-semibold tracking-tighter sm:text-6xl lg:text-7xl">
-              {siteConfig.name}
-            </h1>
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              {siteConfig.shortBio}
-            </p>
-            <div className="mt-5 flex min-h-12 items-center font-mono text-sm text-brand-pink-500">
-              <TypingAnimation words={siteConfig.researchInterests} />
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="h-11 rounded-full bg-foreground px-6 text-background hover:bg-foreground/85">
-                <Link href="/projects">
-                  View projects
-                  <ArrowRight className="size-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="h-11 rounded-full px-6">
-                <a href={siteConfig.resumeUrl} download>
-                  <Download className="size-4" />
-                  Resume
+          <motion.div variants={item} className="relative size-28 overflow-hidden rounded-full ring-1 ring-border ring-offset-4 ring-offset-background">
+            <Image src="/images/profile.jpg" alt={siteConfig.name} fill priority className="object-cover" sizes="7rem" />
+          </motion.div>
+          <motion.h1 variants={item} className="mt-10 text-balance font-heading text-5xl font-semibold tracking-tighter sm:text-7xl lg:text-8xl">
+            {siteConfig.name}
+          </motion.h1>
+          <motion.p variants={item} className="mt-6 text-balance text-lg text-muted-foreground sm:text-xl">
+            Ph.D. Scholar in <span className="text-gradient-brand font-medium">Computer Science &amp; Engineering</span> at IIT Kharagpur
+          </motion.p>
+          <motion.div variants={item} className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <Button asChild size="lg" className="h-11 rounded-full bg-foreground px-6 text-background hover:bg-foreground/85">
+              <Link href="/projects">
+                View projects
+                <ArrowRight className="size-4" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-11 rounded-full px-6">
+              <a href={siteConfig.resumeUrl} download>
+                <Download className="size-4" />
+                Resume
+              </a>
+            </Button>
+            {socials.map(({ label, href, icon: Icon }) => (
+              <Button key={label} asChild variant="outline" className="size-11 rounded-full">
+                <a href={href} target="_blank" rel="noreferrer" aria-label={label}>
+                  <Icon className="size-4" />
                 </a>
               </Button>
-            </div>
-          </div>
-          <div className="relative order-first aspect-square w-40 overflow-hidden rounded-3xl border border-border md:order-none md:w-full">
-            <Image
-              src="/images/profile.jpg"
-              alt={siteConfig.name}
-              fill
-              priority
-              className="object-cover"
-              sizes="(min-width: 768px) 18rem, 10rem"
-            />
-          </div>
+            ))}
+          </motion.div>
         </motion.div>
       </MotionConfig>
     </section>

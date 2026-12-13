@@ -10,13 +10,21 @@ import type { Project } from "@/data/projects";
 export function ProjectCard({ project, index = 0 }: { project: Project; index?: number }) {
   const reduceMotion = useReducedMotion();
 
+  // Feeds the .spotlight glow its cursor position.
+  const trackPointer = (e: React.PointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - rect.top}px`);
+  };
+
   return (
     <motion.article
+      onPointerMove={trackPointer}
       initial={reduceMotion ? false : { opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
-      className="surface surface-hover group flex flex-col overflow-hidden"
+      className="surface surface-hover spotlight group flex flex-col overflow-hidden"
     >
       {project.image && (
         <div className="relative aspect-[16/10]">
