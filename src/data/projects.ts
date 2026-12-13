@@ -30,9 +30,9 @@ export const projects: Project[] = [
     description:
       "A web and mobile platform for Indian artisans and designers, built from a single React Native codebase with support for 8 languages. Role: Full-Stack Developer.",
     solution:
-      "Secured user data with JWT authentication, bcrypt password hashing, rate limiting and keyed hashing of mobile numbers. Integrated the Gemini API for voice and photo form filling, helping artisans add details with less typing.",
+      "Secured user data with JWT authentication, bcrypt password hashing, rate limiting and keyed hashing of mobile numbers.",
     architecture: "A single React Native (Expo) codebase for web and mobile, with a modular FastAPI and MongoDB backend.",
-    techStack: ["React Native (Expo)", "FastAPI", "MongoDB", "Gemini API"],
+    techStack: ["React Native (Expo)", "FastAPI", "MongoDB"],
     results: [],
     links: { demo: "https://ai-craftkgp.in" },
     featured: true,
