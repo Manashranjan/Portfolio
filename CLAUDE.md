@@ -41,9 +41,9 @@ inverted background.
 
 ## Background System
 
-Layered, subtle, mouse-reactive: white/pink animated gradient + aurora effect + floating
-blurred gradient orbs + animated grid pattern. Depth over intensity — if it's noticeable at a
-glance, it's too strong.
+Site-wide fixed backdrop: four slowly drifting pink/violet/blue blobs plus faint grain, on
+`#07060d` in dark mode. Cards are glass (`.glass`, `.glass-strong` in `globals.css`); accents are
+a pink→violet gradient. Keep motion calm and honour `prefers-reduced-motion`.
 
 ## Typography
 

@@ -5,6 +5,7 @@ export interface EducationEntry {
   start: string;
   end: string | "Present";
   details: string[];
+  stats?: string[];
 }
 
 export const education: EducationEntry[] = [
@@ -23,6 +24,7 @@ export const education: EducationEntry[] = [
     start: "Sept 2024",
     end: "May 2026",
     details: [],
+    stats: ["GATE DA 2026 · AIR 3475"],
   },
   {
     degree: "B.Sc. Mathematics (CGPA: 8.6)",

@@ -40,9 +40,9 @@ export default function ContactPage() {
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                  className="surface group relative flex items-center gap-3 rounded-xl p-4 surface-hover"
+                  className="glass group relative flex items-center gap-3 rounded-xl p-4 glass-hover"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-pink-100 text-brand-pink-500">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full icon-orb">
                     <link.icon className="size-4" />
                   </span>
                   <span>
@@ -54,8 +54,8 @@ export default function ContactPage() {
             ))}
 
             <BlurFade delay={0.3}>
-              <div className="surface relative flex items-center gap-3 rounded-xl p-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-pink-100 text-brand-pink-500">
+              <div className="glass relative flex items-center gap-3 rounded-xl p-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full icon-orb">
                   <MapPin className="size-4" />
                 </span>
                 <span>

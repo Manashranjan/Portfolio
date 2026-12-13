@@ -5,15 +5,31 @@ export interface SkillCategory {
 
 export const skillCategories: SkillCategory[] = [
   {
-    category: "AI & Machine Learning",
-    skills: ["PyTorch", "TensorFlow", "Transformers", "Vision Transformers", "LLMs", "RAG", "Scikit-learn"],
+    category: "Deep Learning",
+    skills: ["PyTorch", "TensorFlow/Keras", "Hugging Face Transformers", "Vision Transformers", "CNNs"],
+  },
+  {
+    category: "LLMs & NLP",
+    skills: ["Prompt Engineering", "RAG", "Gemini / LLaMA APIs", "Structured Output Generation"],
+  },
+  {
+    category: "Data Science",
+    skills: ["Python", "Pandas", "NumPy", "Scikit-learn", "SQL", "Feature Engineering", "Model Evaluation"],
   },
   {
     category: "MLOps & Cloud",
-    skills: ["MLflow", "DVC", "Docker", "GitHub Actions", "AWS"],
+    skills: ["MLflow", "DVC", "Docker", "GitHub Actions (CI/CD)", "AWS (EC2, S3)", "Linux"],
   },
   {
-    category: "Programming & Web",
-    skills: ["Python", "TypeScript", "SQL", "React", "Next.js", "Node.js", "MongoDB"],
+    category: "Web & Backend",
+    skills: ["FastAPI", "React", "React Native (Expo)", "Next.js", "JavaScript", "TypeScript", "MongoDB"],
+  },
+  {
+    category: "Mathematics",
+    skills: ["Linear Algebra", "Probability & Statistics", "Optimization", "Numerical Methods"],
+  },
+  {
+    category: "Tools",
+    skills: ["Git", "LaTeX"],
   },
 ];

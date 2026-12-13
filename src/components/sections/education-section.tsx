@@ -6,10 +6,12 @@ export function EducationSection() {
   if (education.length === 0) return null;
 
   return (
-    <SplitSection eyebrow="Education" title="Academic background">
+    <SplitSection id="education" eyebrow="Education" title="Academic background">
       <Timeline
         items={education.map((e) => ({
-          title: e.degree,
+          // "M.Sc. ... (SGPA: 9.8)" shows as a title plus a "SGPA 9.8" pill.
+          title: e.degree.replace(/\s*\([^)]*GPA[^)]*\)/, ""),
+          stats: [...(e.degree.match(/[SC]GPA: [\d.]+/g) ?? []).map((s) => s.replace(":", "")), ...(e.stats ?? [])],
           subtitle: e.institution,
           meta: e.location,
           period: `${e.start} — ${e.end}`,

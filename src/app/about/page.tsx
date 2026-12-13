@@ -22,15 +22,15 @@ export default function AboutPage() {
         description="A bit about my background and how I got here."
       />
 
-      <section className="px-4 py-16 sm:px-6 lg:px-8">
+      <section className="px-4 py-16 lg:py-24 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-10 sm:grid-cols-[14rem_1fr] sm:items-start">
           <BlurFade className="mx-auto sm:mx-0">
-            <div className="surface relative aspect-square w-48 overflow-hidden rounded-3xl sm:w-full">
+            <div className="glass relative aspect-square w-48 overflow-hidden rounded-3xl sm:w-full">
               <Image
                 src="/images/profile.jpg"
                 alt={siteConfig.name}
                 fill
-                className="object-cover"
+                className="object-cover object-top"
                 sizes="14rem"
               />
             </div>
@@ -55,7 +55,7 @@ export default function AboutPage() {
       </section>
 
       {personalInterests.length > 0 && (
-        <section className="px-4 py-16 sm:px-6 lg:px-8">
+        <section className="px-4 py-16 lg:py-24 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
             <SectionHeading eyebrow="Beyond Work" title="Personal interests" />
             <BlurFade delay={0.06}>
@@ -63,7 +63,7 @@ export default function AboutPage() {
                 {personalInterests.map((interest) => (
                   <span
                     key={interest}
-                    className="surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground"
+                    className="glass inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground"
                   >
                     <Heart className="size-3.5 text-brand-pink-500" />
                     {interest}

@@ -1,12 +1,10 @@
 import Link from "next/link";
 import { Home, Search } from "lucide-react";
-import { AuroraBackground } from "@/components/effects/aurora-background";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
     <section className="relative isolate flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-      <AuroraBackground />
       <p className="text-gradient-brand font-heading text-8xl font-bold tracking-tight sm:text-9xl">404</p>
       <h1 className="mt-4 font-heading text-2xl font-bold tracking-tight sm:text-3xl">
         This page hasn&apos;t been published yet.

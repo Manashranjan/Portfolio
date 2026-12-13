@@ -1,30 +1,36 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { ContactForm } from "@/components/contact-form";
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { BlurFade } from "@/components/effects/blur-fade";
-import { siteConfig } from "@/lib/site-config";
+import { Magnetic } from "@/components/effects/magnetic";
 
 export function ContactCta() {
   return (
-    <section className="px-4 pb-16 sm:px-6 lg:px-8">
+    <section id="contact" className="overflow-x-clip px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <BlurFade>
-        <div className="mx-auto max-w-6xl rounded-3xl bg-foreground px-6 py-16 text-background sm:px-12 sm:py-20">
-          <h2 className="max-w-2xl text-balance font-heading text-4xl font-semibold tracking-tighter sm:text-6xl">
-            Let&apos;s talk research.
-          </h2>
-          <a
-            href={`mailto:${siteConfig.email}`}
-            className="mt-10 inline-flex max-w-full items-center gap-2 border-b border-background/30 pb-1 text-base font-medium break-all transition-colors hover:border-brand-pink-500 sm:text-2xl"
-          >
-            {siteConfig.email}
-            <ArrowUpRight className="size-5 shrink-0" />
-          </a>
-          <p className="mt-6 text-sm text-background/70">
-            Or use the{" "}
-            <Link href="/contact" className="underline underline-offset-4">
-              contact page
-            </Link>
-            .
-          </p>
+        <div className="relative mx-auto max-w-6xl">
+          <div aria-hidden className="absolute -inset-8 -z-10 bg-[radial-gradient(closest-side,rgba(168,85,247,0.35),transparent)] motion-safe:animate-pulse" />
+          <div className="glass-strong grid gap-10 p-6 sm:p-10 lg:grid-cols-2">
+            <div className="flex min-w-0 flex-col items-start justify-center">
+              <h2 className="text-gradient-heading pb-1 font-heading text-4xl font-semibold tracking-tighter sm:text-5xl">
+                Get in touch
+              </h2>
+              <p className="mt-4 text-muted-foreground">
+                Open to research collaborations and interesting engineering problems.
+              </p>
+              <div className="mt-8 flex max-w-full flex-wrap gap-3">
+                <Magnetic>
+                  <Link href="/contact" className="btn-gradient">
+                    Contact me
+                    <ArrowRight className="size-4" />
+                  </Link>
+                </Magnetic>
+                <CopyEmailButton />
+              </div>
+            </div>
+            <ContactForm bare />
+          </div>
         </div>
       </BlurFade>
     </section>

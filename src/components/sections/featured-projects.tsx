@@ -7,8 +7,8 @@ export function FeaturedProjects() {
   if (projects.length === 0) return null;
 
   return (
-    <SplitSection eyebrow="Projects" title="Selected work" href="/projects" hrefLabel="All projects">
-      <div className="space-y-4">
+    <SplitSection id="projects" stacked eyebrow="Projects" title="Selected work" href="/projects" hrefLabel="All projects">
+      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project, i) => (
           <ProjectCard key={project.slug} project={project} index={i} />
         ))}

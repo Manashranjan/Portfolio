@@ -26,9 +26,9 @@ export default function ProjectsPage() {
             description="I'm still writing up the first case study. Check back soon."
           />
         ) : (
-          <div className="mx-auto max-w-3xl space-y-4">
+          <div className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project, i) => (
-              <ProjectCard key={project.slug} project={project} index={i} />
+              <ProjectCard key={project.slug} project={project} index={i} heading="h2" />
             ))}
           </div>
         )}

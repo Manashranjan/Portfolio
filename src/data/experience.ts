@@ -20,14 +20,14 @@ export const experience: ExperienceEntry[] = [
     ],
   },
   {
-    role: "Project-Based Collaboration (SDE)",
+    role: "Software Development Engineer (Project-Based)",
     organization: "Aspire InfoLabs",
     location: "Hyderabad, India",
     start: "Oct 2025",
     end: "Jan 2026",
     points: [
-      "Developed a real-time meeting analysis pipeline integrating Vosk for speech-to-text transcription, pyannote.audio for speaker diarization, and LLaMA-3.1 via the Groq API for automated summarization",
-      "Designed an asynchronous processing architecture enabling near real-time transcription and summarization, significantly reducing manual meeting documentation effort",
+      "Built a real-time meeting-analysis pipeline combining Vosk (speech-to-text), pyannote.audio (speaker diarization), and LLaMA-3.1 via the Groq API (automatic summarization)",
+      "Designed an asynchronous processing architecture that delivers transcripts and summaries in near real time",
     ],
   },
 ];

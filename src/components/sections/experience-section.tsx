@@ -6,7 +6,7 @@ export function ExperienceSection() {
   if (experience.length === 0) return null;
 
   return (
-    <SplitSection eyebrow="Experience" title="Where I've worked">
+    <SplitSection id="experience" eyebrow="Experience" title="Where I've worked">
       <Timeline
         items={experience.map((e) => ({
           title: e.role,

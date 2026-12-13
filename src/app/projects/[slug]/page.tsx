@@ -37,10 +37,10 @@ export default async function ProjectDetailPage({
     { title: "Problem Statement", body: project.problemStatement },
     { title: "Solution", body: project.solution },
     { title: "Architecture", body: project.architecture },
-  ];
+  ].filter((s): s is { title: string; body: string } => Boolean(s.body));
 
   return (
-    <article className="px-4 py-16 sm:px-6 lg:px-8">
+    <article className="px-4 py-16 lg:py-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         <Link href="/projects" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" />
@@ -107,14 +107,16 @@ export default async function ProjectDetailPage({
             </BlurFade>
           )}
 
-          <BlurFade>
-            <h2 className="font-heading text-2xl font-bold tracking-tight">Results</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
-              {project.results.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          </BlurFade>
+          {project.results.length > 0 && (
+            <BlurFade>
+              <h2 className="font-heading text-2xl font-bold tracking-tight">Results</h2>
+              <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted-foreground">
+                {project.results.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            </BlurFade>
+          )}
 
           {project.researchImpact && (
             <BlurFade>
