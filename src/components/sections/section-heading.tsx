@@ -22,9 +22,9 @@ export function SectionHeading({
     <BlurFade className={cn("flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between", className)}>
       <div>
         {eyebrow && (
-          <p className="text-sm font-semibold uppercase tracking-wider text-brand-pink-500">{eyebrow}</p>
+          <p className="eyebrow">{eyebrow}</p>
         )}
-        <h2 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">{title}</h2>
+        <h2 className="mt-2 font-heading text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
         {description && <p className="mt-3 max-w-2xl text-muted-foreground">{description}</p>}
       </div>
       {href && (

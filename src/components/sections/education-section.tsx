@@ -6,8 +6,8 @@ export function EducationSection() {
   if (education.length === 0) return null;
 
   return (
-    <section className="bg-secondary/40 px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+    <section className="px-4 py-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Education" title="Academic background" />
         <div className="mt-10">
           <Timeline

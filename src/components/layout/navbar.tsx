@@ -20,25 +20,9 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = React.useState(false);
-  const [scrolled, setScrolled] = React.useState(false);
-
-  React.useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full transition-colors",
-        scrolled
-          ? "border-b border-border/80 bg-background/75 backdrop-blur-lg"
-          : "border-b border-transparent bg-transparent"
-      )}
-    >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 w-full px-4 pt-3 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border border-border bg-background/80 pl-6 pr-3 backdrop-blur-lg">
         <Link
           href="/"
           className="font-heading text-lg font-bold tracking-tight text-foreground"

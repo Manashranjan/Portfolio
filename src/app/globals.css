@@ -64,8 +64,8 @@
   --accent: #f472b6;
   --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #fce7f3;
-  --input: #fbcfe8;
+  --border: #efe7ec;
+  --input: #e8dce3;
   --ring: #ec4899;
   --chart-1: #ec4899;
   --chart-2: #f472b6;
@@ -87,8 +87,6 @@
   --brand-pink-100: #fce7f3;
   --brand-pink-400: #f472b6;
   --brand-pink-500: #ec4899;
-  --glass-bg: rgb(255 255 255 / 0.6);
-  --glass-border: rgb(255 255 255 / 0.5);
 }
 
 .dark {
@@ -107,8 +105,8 @@
   --accent: #ec4899;
   --accent-foreground: #ffffff;
   --destructive: oklch(0.704 0.191 22.216);
-  --border: rgb(244 114 182 / 0.15);
-  --input: rgb(244 114 182 / 0.2);
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.14);
   --ring: #f472b6;
   --chart-1: #f472b6;
   --chart-2: #ec4899;
@@ -128,8 +126,6 @@
   --brand-pink-100: #1c1420;
   --brand-pink-400: #f472b6;
   --brand-pink-500: #ec4899;
-  --glass-bg: rgb(21 15 28 / 0.55);
-  --glass-border: rgb(244 114 182 / 0.15);
 }
 
 @theme inline {
@@ -152,73 +148,22 @@
 }
 
 @layer components {
-  .glass-card {
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-
   .text-gradient-brand {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#ec4899] via-[#f472b6] to-[#db2777];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#db2777] to-[#f472b6];
+  }
+
+  .surface {
+    @apply rounded-2xl border border-border bg-card/70 backdrop-blur-md;
+  }
+
+  .surface-hover {
+    @apply transition-colors duration-300 hover:border-brand-pink-400/60;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-brand-pink-500;
   }
 }
-
-/* ---- shared keyframe-based effects (Aurora, BorderBeam, Marquee, Orbit, Shimmer) ---- */
-
-/*
- * Frame-only mask: layer 1 covers the full border-box, layer 2 covers the
- * inner padding-box, and `exclude` (XOR) keeps only the ring between them.
- * (`mask-composite: intersect` against nothing produces an empty mask, which
- * is why a naive padding-box/border-box + intersect combo renders invisible.)
- */
-.border-beam-frame {
-  overflow: hidden;
-  border: var(--beam-border-width, 1.5px) solid transparent;
-  -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
-  -webkit-mask-clip: border-box, padding-box;
-  -webkit-mask-composite: xor;
-  mask-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
-  mask-clip: border-box, padding-box;
-  mask-composite: exclude;
-}
-
-@keyframes border-beam {
-  100% {
-    offset-distance: 100%;
-  }
-}
-.animate-border-beam {
-  animation: border-beam var(--duration, 8s) infinite linear;
-  animation-delay: var(--delay, 0s);
-}
-
-@keyframes aurora-drift-1 {
-  0%, 100% { transform: translate(-10%, -10%) scale(1); }
-  50% { transform: translate(10%, 5%) scale(1.15); }
-}
-@keyframes aurora-drift-2 {
-  0%, 100% { transform: translate(10%, 0%) scale(1.05); }
-  50% { transform: translate(-15%, 10%) scale(0.95); }
-}
-@keyframes aurora-drift-3 {
-  0%, 100% { transform: translate(0%, 10%) scale(1); }
-  50% { transform: translate(5%, -10%) scale(1.1); }
-}
-.animate-aurora-1 { animation: aurora-drift-1 22s ease-in-out infinite; }
-.animate-aurora-2 { animation: aurora-drift-2 26s ease-in-out infinite; }
-.animate-aurora-3 { animation: aurora-drift-3 30s ease-in-out infinite; }
-
-@keyframes shimmer {
-  100% { transform: translateX(100%); }
-}
-.animate-shimmer-slide { animation: shimmer 2.2s ease-in-out infinite; }
-
-@keyframes grid-pulse {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.6; }
-}
-.animate-grid-pulse { animation: grid-pulse 8s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   *,

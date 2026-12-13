@@ -7,7 +7,7 @@ export function ExperienceSection() {
 
   return (
     <section className="px-4 py-20 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Experience" title="Where I've worked" />
         <div className="mt-10">
           <Timeline

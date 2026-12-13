@@ -2,7 +2,7 @@ export interface Project {
   slug: string;
   title: string;
   description: string;
-  image: string;
+  image?: string;
   problemStatement: string;
   solution: string;
   architecture: string;
@@ -29,7 +29,6 @@ export const projects: Project[] = [
     title: "ML Pipeline for Medical Imaging (VGG16 + MLOps)",
     description:
       "An end-to-end medical imaging pipeline for chest cancer classification, built with a full MLOps workflow from data versioning through deployment.",
-    image: "/projects/placeholder-1.svg",
     problemStatement:
       "Chest cancer classification from medical images needs to be both accurate and reproducible — a model that can't be retrained and verified the same way twice isn't trustworthy in a healthcare context.",
     solution:
@@ -52,7 +51,6 @@ export const projects: Project[] = [
     title: "Visa Approval Prediction: End-to-End Project",
     description:
       "An end-to-end ML pipeline predicting visa approval outcomes, with model monitoring for production data drift.",
-    image: "/projects/placeholder-2.svg",
     problemStatement:
       "Predicting visa approval outcomes from applicant data is a classification problem where model performance needs ongoing monitoring once deployed, since real-world data drifts over time.",
     solution:
@@ -75,7 +73,6 @@ export const projects: Project[] = [
     title: "AI Resume Analyzer (LLM-Powered)",
     description:
       "An LLM-powered tool that extracts structured information from resumes, evaluates candidate-role fit, and generates actionable feedback.",
-    image: "/projects/placeholder-3.svg",
     problemStatement:
       "Manually reviewing a resume against a role's requirements is slow and inconsistent — extracting structured, comparable information from free-form resume text is the hard part.",
     solution:

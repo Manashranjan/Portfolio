@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink, FileText } from "lucide-react";
 import { FaGithub } from "react-icons/fa6";
 import { BlurFade } from "@/components/effects/blur-fade";
-import { BorderBeam } from "@/components/effects/border-beam";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getProjectBySlug, projects } from "@/data/projects";
@@ -83,12 +82,11 @@ export default async function ProjectDetailPage({
           </div>
         </BlurFade>
 
-        <BlurFade delay={0.1}>
-          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl">
+        {project.image && (
+          <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-border">
             <Image src={project.image} alt={`${project.title} preview`} fill className="object-cover" priority />
-            <BorderBeam duration={12} borderWidth={2} />
           </div>
-        </BlurFade>
+        )}
 
         <div className="mt-12 space-y-10">
           {sections.map((s, i) => (

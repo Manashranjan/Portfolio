@@ -21,7 +21,7 @@ export function Timeline({ items }: { items: TimelineItem[] }) {
           <span className="absolute left-0 top-1.5 size-3 -translate-x-1/2 rounded-full border-2 border-background bg-brand-pink-500" />
           <div className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between">
             <h3 className="font-heading text-base font-semibold text-foreground">{item.title}</h3>
-            <span className="text-xs font-medium text-muted-foreground">{item.period}</span>
+            <span className="text-xs font-mono text-muted-foreground">{item.period}</span>
           </div>
           <p className="text-sm text-brand-pink-500">
             {item.subtitle}

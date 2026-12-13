@@ -11,16 +11,13 @@ const socials = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-secondary/40">
+    <footer className="border-t border-border">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">
             <Link href="/" className="font-heading text-lg font-bold text-foreground">
               {siteConfig.name}
             </Link>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {siteConfig.shortBio}
-            </p>
             <div className="mt-4 flex items-center gap-2">
               {socials.map(({ label, href, icon: Icon }) => (
                 <a

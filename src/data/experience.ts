@@ -16,8 +16,7 @@ export const experience: ExperienceEntry[] = [
     end: "Present",
     points: [
       "Developing an AI-enabled handicraft ecosystem platform under a Ministry of Textiles funded Centre of Excellence",
-      "Building and deploying full-stack services with React, Next.js, Node.js, and MongoDB, containerized with Docker and delivered via GitHub Actions CI/CD pipelines on Linux servers",
-      "Conducting research in Document Visual Question Answering (DocVQA) and Vision-Language Models, and preparing manuscripts for publication",
+      "Building and deploying full-stack services with React, Next.js, a FastAPI backend, and MongoDB, containerized with Docker and delivered via GitHub Actions CI/CD pipelines on Linux servers",
     ],
   },
   {

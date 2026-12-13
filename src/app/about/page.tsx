@@ -4,7 +4,6 @@ import { Heart, PenLine } from "lucide-react";
 import { PageHero } from "@/components/sections/page-hero";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { BlurFade } from "@/components/effects/blur-fade";
-import { BorderBeam } from "@/components/effects/border-beam";
 import { EmptyState } from "@/components/empty-state";
 import { siteConfig } from "@/lib/site-config";
 import { biography, personalInterests } from "@/data/about";
@@ -26,7 +25,7 @@ export default function AboutPage() {
       <section className="px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-10 sm:grid-cols-[14rem_1fr] sm:items-start">
           <BlurFade className="mx-auto sm:mx-0">
-            <div className="glass-card relative aspect-square w-48 overflow-hidden rounded-3xl shadow-sm sm:w-full">
+            <div className="surface relative aspect-square w-48 overflow-hidden rounded-3xl sm:w-full">
               <Image
                 src="/images/profile.jpg"
                 alt={siteConfig.name}
@@ -34,7 +33,6 @@ export default function AboutPage() {
                 className="object-cover"
                 sizes="14rem"
               />
-              <BorderBeam duration={10} borderWidth={2.5} />
             </div>
           </BlurFade>
 
@@ -57,7 +55,7 @@ export default function AboutPage() {
       </section>
 
       {personalInterests.length > 0 && (
-        <section className="bg-secondary/40 px-4 py-16 sm:px-6 lg:px-8">
+        <section className="px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-5xl">
             <SectionHeading eyebrow="Beyond Work" title="Personal interests" />
             <BlurFade delay={0.06}>
@@ -65,7 +63,7 @@ export default function AboutPage() {
                 {personalInterests.map((interest) => (
                   <span
                     key={interest}
-                    className="glass-card inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground shadow-sm"
+                    className="surface inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm text-muted-foreground"
                   >
                     <Heart className="size-3.5 text-brand-pink-500" />
                     {interest}

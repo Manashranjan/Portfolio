@@ -3,7 +3,6 @@ import { Download, Mail, MapPin, Phone } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { PageHero } from "@/components/sections/page-hero";
 import { BlurFade } from "@/components/effects/blur-fade";
-import { BorderBeam } from "@/components/effects/border-beam";
 import { ContactForm } from "@/components/contact-form";
 import { siteConfig } from "@/lib/site-config";
 
@@ -26,7 +25,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Let's talk"
-        description="Open to research collaborations, PhD conversations, and interesting engineering problems."
+        description="Open to research collaborations and interesting engineering problems."
       />
 
       <section className="px-4 pb-24 sm:px-6 lg:px-8">
@@ -42,9 +41,8 @@ export default function ContactPage() {
                   href={link.href}
                   target={link.href.startsWith("http") ? "_blank" : undefined}
                   rel={link.href.startsWith("http") ? "noreferrer" : undefined}
-                  className="glass-card group relative flex items-center gap-3 rounded-xl p-4 shadow-sm transition-transform hover:-translate-y-0.5"
+                  className="surface group relative flex items-center gap-3 rounded-xl p-4 surface-hover"
                 >
-                  <BorderBeam duration={9} delay={i * 1.5} borderWidth={2} />
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-pink-100 text-brand-pink-500">
                     <link.icon className="size-4" />
                   </span>
@@ -57,8 +55,7 @@ export default function ContactPage() {
             ))}
 
             <BlurFade delay={0.3}>
-              <div className="glass-card relative flex items-center gap-3 rounded-xl p-4 shadow-sm">
-                <BorderBeam duration={9} delay={contactLinks.length * 1.5} borderWidth={2} />
+              <div className="surface relative flex items-center gap-3 rounded-xl p-4">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand-pink-100 text-brand-pink-500">
                   <MapPin className="size-4" />
                 </span>

@@ -14,8 +14,8 @@ interface BlurFadeProps {
 }
 
 const variants: Variants = {
-  hidden: { opacity: 0, y: 12, filter: "blur(6px)" },
-  visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+  hidden: { opacity: 0, y: 12 },
+  visible: { opacity: 1, y: 0 },
 };
 
 export function BlurFade({
@@ -37,8 +37,8 @@ export function BlurFade({
       initial="hidden"
       animate={inView ? "visible" : "hidden"}
       variants={{
-        hidden: { opacity: 0, y: yOffset, filter: "blur(6px)" },
-        visible: { opacity: 1, y: 0, filter: "blur(0px)" },
+        hidden: { opacity: 0, y: yOffset },
+        visible: { opacity: 1, y: 0 },
       }}
       transition={{ duration, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
       className={className}
