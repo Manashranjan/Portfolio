@@ -10,7 +10,7 @@ export const siteConfig = {
   shortBio:
     "Ph.D. scholar in Computer Science & Engineering at IIT Kharagpur, interested in Document Visual Question Answering, Vision-Language Models and trustworthy AI.",
   location: "IIT Kharagpur, India",
-  url: "https://portfolio-manash3.vercel.app",
+  url: "https://manashranjan-profile.vercel.app",
   email: "manashranjan133@gmail.com",
   phone: "+91 9937648371",
   resumeUrl: "/resume.pdf",
